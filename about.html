@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      font-family: "Poppins", sans-serif;
+      color: #fff;
+      overflow-x: hidden;
+      transition: background 1s ease, color 1s ease;
+    }
+
+    /* Background animation */
+    body {
+      background: linear-gradient(135deg, #6d28d9, #b5179e, #7209b7);
+      background-size: 400% 400%;
+      animation: gradientBG 12s ease infinite;
+      line-height: 1.6;
+    }
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    body.dark-mode {
+      background: linear-gradient(135deg, #1a1a1a, #2c2c2c, #3a0ca3);
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 40px;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(15px);
+      border-radius: 0 0 20px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+      animation: slideDown 1.2s ease;
+    }
+    @keyframes slideDown {
+      from { transform: translateY(-100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .navbar strong {
+      font-size: 24px;
+      color: #ffbdf7;
+      transition: color 0.5s ease;
+    }
+    .navbar div {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .navbar a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      position: relative;
+      transition: transform 0.4s ease, color 0.4s ease;
+    }
+    .navbar a::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: #ffbdf7;
+      transition: width 0.4s ease;
+    }
+    .navbar a:hover {
+      transform: translateY(-4px);
+      color: #ffbdf7;
+    }
+    .navbar a:hover::after {
+      width: 100%;
+    }
+
+    /* Mode Toggle */
+    #mode-toggle {
+      font-size: 23px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: #fff;
+      transition: transform 0.6s ease, color 0.4s ease;
+    }
+    #mode-toggle:hover {
+      transform: rotate(25deg) scale(1.2);
+      color: #ffbdf7;
+    }
+
+    /* Container */
+    .container {
+      max-width: 900px;
+      margin: 70px auto;
+      padding: 40px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 25px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      animation: fadeSlide 1.5s ease;
+      transition: transform 0.6s ease, box-shadow 0.6s ease, background 0.6s ease;
+    }
+    .container:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+      background: rgba(255,255,255,0.15);
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Text */
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-weight: 600;
+      text-shadow: 0 0 15px rgba(255,189,247,0.5);
+    }
+    p {
+      text-align: justify;
+      margin-bottom: 25px;
+    }
+
+    /* Form */
+    h5 {
+      margin-bottom: 15px;
+      font-weight: 500;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      animation: fadeIn 2s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    label {
+      font-weight: 500;
+    }
+    input[type="text"], input[type="number"] {
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      font-size: 15px;
+      background: rgba(255,255,255,0.85);
+      color: #333;
+      transition: 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    input[type="text"]:hover, input[type="number"]:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 12px #ffbdf7;
+    }
+    input[type="text"]:focus, input[type="number"]:focus {
+      box-shadow: 0 0 10px #ffbdf7;
+    }
+    input[type="submit"] {
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: #ffbdf7;
+      color: #222;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.4s ease;
+    }
+    input[type="submit"]:hover {
+      background: #ff8fe7;
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 5px 20px rgba(255,189,247,0.6);
+    }
+
+    /* Scroll Button */
+    #scrollTopBtn {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      font-size: 22px;
+      background: #ffbdf7;
+      border: none;
+      border-radius: 50%;
+      width: 50px; height: 50px;
+      cursor: pointer;
+      display: none;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      transition: 0.4s;
+    }
+    #scrollTopBtn:hover {
+      background: #ff8fe7;
+      transform: translateY(-5px);
+    }
+
+    /* Dark Mode Adjustments */
+    body.dark-mode .navbar strong { color: #f4c2f7; }
+    body.dark-mode .navbar a { color: #ddd; }
+    body.dark-mode .container {
+      background: rgba(20,20,20,0.6);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.8);
+    }
+    body.dark-mode input[type="text"], body.dark-mode input[type="number"] {
+      background: #2a2a2a; color: #f1f1f1;
+    }
+    body.dark-mode input[type="submit"] {
+      background: #9d4edd; color: #fff;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .navbar { flex-direction: column; align-items: flex-start; padding: 15px 20px; }
+      .navbar div { flex-direction: column; width: 100%; text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <strong>🌟 POT</strong>
+    <div>
+      <a href="index.php">🏠 Home</a>
+      <a href="login.php">🔑 Login</a>
+      <a href="com.php">👥 Community</a>
+      <a href="s1h">💻 Hardware</a>
+      <a href="s1s">⚙️ Software</a>
+      <a href="fac">📘 Facebook</a>
+    </div>
+    <button id="mode-toggle"><i class="fa-solid fa-moon"></i></button>
+  </div>
+
+  <div class="container">
+    <h1>🚀 System for Team Hanen Ashry PowerPoint</h1>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Cupiditate quibusdam tenetur repellendus mollitia eveniet.</p>
+    <h5>📝 If you have any problem and need upgrade point</h5>
+    <form method="post">
+      <label>🙍 Name</label>
+      <input type="text" name="name">
+      <label>📞 Phone Number</label>
+      <input type="number" name="number">
+      <label>❗ Problem</label>
+      <input type="text" name="problem">
+      <input type="submit" name="submit" value="🚀 Send">
+    </form>
+  </div>
+
+  <button id="scrollTopBtn">⬆</button>
+
+  <script>
+    const toggleBtn = document.getElementById("mode-toggle");
+    const body = document.body;
+    const scrollBtn = document.getElementById("scrollTopBtn");
+
+    // حفظ الحالة
+    if (localStorage.getItem("mode") === "dark") {
+      body.classList.add("dark-mode");
+      toggleBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+    }
+
+    // تبديل الوضع
+    toggleBtn.addEventListener("click", () => {
+      body.style.transition = "background 1s ease, color 1s ease";
+      body.classList.toggle("dark-mode");
+
+      toggleBtn.style.transform = "scale(0.8) rotate(180deg)";
+      setTimeout(() => toggleBtn.style.transform = "scale(1) rotate(0deg)", 400);
+
+      if (body.classList.contains("dark-mode")) {
+        toggleBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+        localStorage.setItem("mode", "dark");
+      } else {
+        toggleBtn.innerHTML = '<i class="fa-solid fa-moon"></i>';
+        localStorage.setItem("mode", "light");
+      }
+    });
+
+    // زر العودة لأعلى
+    window.onscroll = () => {
+      if (document.documentElement.scrollTop > 120) {
+        scrollBtn.style.display = "block";
+      } else {
+        scrollBtn.style.display = "none";
+      }
+    };
+    scrollBtn.onclick = () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+  </script>
+</body>
+</html>
